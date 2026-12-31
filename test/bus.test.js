@@ -35,6 +35,16 @@ test('one copy cannot be allocated twice, even in parallel',async t=>{
   const results=await Promise.all([mediate(req),mediate({...req,requestId:'A2'})]);
   assert.deepEqual(results.map(r=>r.status).sort(),['reserved','unavailable']);
 });
+test('three readers compete for two AI-303 copies',async t=>{
+  const mediate=await run(t);
+  const results=await Promise.all([1,2,3].map(i=>
+    mediate({requestId:'C'+i,member:'M'+i,book:'AI-303'})));
+  // Cursor suggested comparing the sorted statuses, independent of response order.
+  assert.deepEqual(results.map(({status})=>status).sort(),
+    ['reserved','reserved','unavailable']);
+  const receipts=results.filter(r=>r.status==='reserved').map(r=>r.receipt);
+  assert.equal(new Set(receipts).size,2);
+});
 test('concurrent duplicate reuses receipt, conflicting payload rejected',async t=>{
   const mediate=await run(t);
   const [a,b]=await Promise.all([mediate(req),mediate(req)]);
