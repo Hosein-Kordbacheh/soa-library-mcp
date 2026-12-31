@@ -1,15 +1,16 @@
-✔ offer, receipt and return message through real MCP processes (2381.1344ms)
-✔ zero stock and unknown book do not reach the write tool (2201.455ms)
-✔ one copy cannot be allocated twice, even in parallel (2293.3795ms)
-✔ concurrent duplicate reuses receipt, conflicting payload rejected (2465.3494ms)
-✔ malformed requests are rejected before routing (2378.2006ms)
-✔ model cannot bypass stock rules and errors are not cached (2344.8861ms)
-✔ concurrency limit rejects excess work (2445.6362ms)
-ℹ tests 7
+✔ a receipt must belong to the original request, member and book (1.6485ms)
+✔ offer, receipt and return message through real MCP processes (1145.0972ms)
+✔ zero stock and unknown book do not reach the write tool (1027.8812ms)
+✔ one copy cannot be allocated twice, even in parallel (1065.9703ms)
+✔ concurrent duplicate reuses receipt, conflicting payload rejected (1160.5995ms)
+✔ malformed requests are rejected before routing (1128.2606ms)
+✔ model cannot bypass stock rules and errors are not cached (1029.2065ms)
+✔ concurrency limit rejects excess work (1080.7382ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 7
+ℹ pass 8
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 17345.951
+ℹ duration_ms 8244.846

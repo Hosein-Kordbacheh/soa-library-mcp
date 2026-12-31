@@ -2,6 +2,17 @@ import { connect } from './mcp.js';
 import { CatalogAgent, LendingAgent, infer } from './agents.js';
 import { request, Fault } from './common.js';
 
+export function checkReply(req, reply) {
+  const invalid = () => { throw new Fault(502, 'correlation_error'); };
+  if (!reply || !['reserved','unavailable','not_found','conflict'].includes(reply.status)) invalid();
+  for (const field of ['requestId','member','book']) {
+    if ((reply.status === 'reserved' || Object.hasOwn(reply, field))
+        && req[field] !== reply[field]) invalid();
+  }
+  if (reply.status === 'reserved' && reply.receipt !== 'R-' + req.requestId) invalid();
+  return reply;
+}
+
 export async function createBus({live=false, model=live?infer:null, limit=8}={}) {
   const catalog = await connect('catalog','lookup_book');
   let lending;
@@ -29,7 +40,7 @@ export async function createBus({live=false, model=live?infer:null, limit=8}={})
     const log=[];
     const promise = registry.get('catalog').receive(req,offer=>
       registry.get('lending').receive(offer,log),log)
-      .then(answer=>({...req,...answer,mode:model?'llm':'rules',trace:log}));
+      .then(answer=>({...req,...checkReply(req,answer),mode:model?'llm':'rules',trace:log}));
     cache.set(req.requestId,{fingerprint,promise});
     try {
       const answer=await promise;

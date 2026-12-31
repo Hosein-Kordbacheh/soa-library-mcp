@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createBus} from '../src/bus.js';
+import {checkReply,createBus} from '../src/bus.js';
 const req={requestId:'A1',book:'SOA-101',member:'M7'};
+test('a receipt must belong to the original request, member and book',()=>{
+  const good={...req,status:'reserved',receipt:'R-A1'};
+  assert.equal(checkReply(req,good),good);
+  for(const change of [{member:'M9'},{book:'DB-202'},{requestId:'A2'},
+                       {receipt:'R-A2'},{member:undefined},{status:'unknown'}]) {
+    assert.throws(()=>checkReply(req,{...good,...change}),{status:502,message:'correlation_error'});
+  }
+});
 async function run(t,options) {
   const bus=await createBus(options);
   t.after(()=>bus.close());
