@@ -1,4 +1,0 @@
-[2026-12-31 16:49:06,333]  INFO {API} - {api:LibraryAPI} Initializing API: LibraryAPI
-[2026-12-31 16:49:06,478]  INFO {PassThroughListeningIOReactorManager} - Pass-through HTTP Listener started on 0:0:0:0:0:0:0:0:8290
-[2026-12-31 16:49:06,494]  INFO {PassThroughListeningIOReactorManager} - Pass-through HTTPS Listener started on 0:0:0:0:0:0:0:0:8253
-[2026-12-31 16:49:06,653]  INFO {StartupFinalizer} - WSO2 Micro Integrator started in 7.57 seconds
