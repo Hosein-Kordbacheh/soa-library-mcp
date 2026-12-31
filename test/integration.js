@@ -1,4 +1,3 @@
-// Start a fresh node src/http.js --live and WSO2 MI before this script.
 import assert from 'node:assert/strict';
 const base='http://127.0.0.1:8290/library';
 const health=await fetch(base+'/health');

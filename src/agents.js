@@ -1,6 +1,5 @@
 import { Fault } from './common.js';
 
-// A finite action vocabulary prevents arbitrary model output from becoming a tool call.
 export async function infer(role, instructions, fact, choices) {
   const prompt = '<|im_start|>system\nYou are the '+role+' agent. Output one action only. '+
     instructions+'<|im_end|>\n<|im_start|>user\n'+fact+'<|im_end|>\n<|im_start|>assistant\n';

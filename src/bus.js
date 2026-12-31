@@ -18,7 +18,6 @@ export async function createBus({live=false, model=live?infer:null, limit=8}={})
   let lending;
   try { lending = await connect('lending','reserve_copy'); }
   catch (e) { await catalog.close(); throw e; }
-  // The registry is local. Only named endpoints can be dispatched.
   const registry = new Map([
     ['catalog',new CatalogAgent(catalog,model)],
     ['lending',new LendingAgent(lending,model)]

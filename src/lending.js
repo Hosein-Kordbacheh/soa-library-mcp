@@ -12,7 +12,6 @@ server.registerTool('reserve_copy', {
   if (prior) return result(prior.member === member && prior.book === book
     ? prior : {status:'conflict'});
   const left = inventory.get(book) ?? 0;
-  // No await between the stock check, decrement and receipt.
   const reply = {requestId, member, book, status:'unavailable'};
   if (left > 0) {
     inventory.set(book,left-1);
