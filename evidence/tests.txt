@@ -1,0 +1,15 @@
+✔ offer, receipt and return message through real MCP processes (2381.1344ms)
+✔ zero stock and unknown book do not reach the write tool (2201.455ms)
+✔ one copy cannot be allocated twice, even in parallel (2293.3795ms)
+✔ concurrent duplicate reuses receipt, conflicting payload rejected (2465.3494ms)
+✔ malformed requests are rejected before routing (2378.2006ms)
+✔ model cannot bypass stock rules and errors are not cached (2344.8861ms)
+✔ concurrency limit rejects excess work (2445.6362ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17345.951

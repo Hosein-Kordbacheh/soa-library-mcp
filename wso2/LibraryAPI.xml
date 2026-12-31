@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns="http://ws.apache.org/ns/synapse" name="LibraryAPI" context="/library">
+  <resource methods="GET" uri-template="/health">
+    <inSequence>
+      <payloadFactory media-type="json">
+        <format>{"service":"library","status":"up","runtime":"WSO2 MI"}</format>
+        <args/>
+      </payloadFactory>
+      <property name="messageType" scope="axis2" value="application/json"/>
+      <respond/>
+    </inSequence>
+  </resource>
+  <resource methods="POST" uri-template="/reserve">
+    <inSequence>
+      <call>
+        <endpoint>
+          <http method="post" uri-template="http://127.0.0.1:3100/reserve"/>
+        </endpoint>
+      </call>
+      <respond/>
+    </inSequence>
+    <faultSequence>
+      <property name="HTTP_SC" scope="axis2" value="502"/>
+      <payloadFactory media-type="json">
+        <format>{"error":"bus_unavailable"}</format>
+        <args/>
+      </payloadFactory>
+      <respond/>
+    </faultSequence>
+  </resource>
+</api>
